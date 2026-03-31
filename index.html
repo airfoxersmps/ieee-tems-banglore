@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IEEE TEMS Bangalore Section | Technology & Engineering Management</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- NOTIFICATION CENTER -->
+    <div class="notification-bell" id="notificationBell"><i class="fas fa-bell"></i><span class="notification-badge"
+            id="notificationBadge">0</span></div>
+    <div class="notification-panel" id="notificationPanel">
+        <div class="notification-header">
+            <h3><i class="fas fa-bell"></i> Notifications</h3><button id="closeNotificationPanel"
+                class="close-notification"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="notification-list" id="notificationList"></div>
+        <div class="notification-footer"><button id="markAllRead" class="mark-read-btn">Mark all as read</button></div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <div class="top-navbar">
+        <div class="container top-nav-container">
+            <div class="logo-area"><span class="logo-icon"><i class="fas fa-microchip"></i></span>
+                <div class="logo-text">IEEE TEMS <span>Bangalore Section</span></div>
+            </div>
+            <div class="search-area"><input type="text" id="globalSearch"
+                    placeholder="Search events, resources..."><button id="searchBtn"><i
+                        class="fas fa-search"></i></button></div>
+        </div>
+    </div>
+    <nav class="main-nav sticky-nav">
+        <div class="container nav-links-container">
+            <ul class="nav-links">
+                <li><a href="#" data-page="home" class="active">Home</a></li>
+                <li><a href="#" data-page="about">About</a></li>
+                <li><a href="#" data-page="events">Events</a></li>
+                <li><a href="#" data-page="branches">Student Branches</a></li>
+                <li><a href="#" data-page="resources">Resources</a></li>
+                <li><a href="#" data-page="links">Important Links</a></li>
+                <li><a href="#" data-page="contact">Contact</a></li>
+            </ul>
+            <div class="dark-toggle"><i class="fas fa-moon" id="darkModeIcon"></i></div>
+        </div>
+    </nav>
+    <div class="ticker-wrap">
+        <div class="ticker" id="liveTicker"></div>
+    </div>
+
+    <!-- HOME PAGE -->
+    <div id="page-home" class="page-section active-page">
+        <section class="hero-slider">
+            <div class="slider-container" id="heroSlider">
+                <div class="slide active"
+                    style="background-image: linear-gradient(135deg, rgba(0,33,71,0.85), rgba(0,60,110,0.75)), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1950&q=80')">
+                    <div class="slide-content">
+                        <h2>Engineering Leadership & Innovation</h2>
+                        <p>IEEE TEMS fosters technology management, entrepreneurship and global leadership.</p><a
+                            href="#" class="cta-btn" id="becomeMemberBtn">Become a Member <i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="slide"
+                    style="background-image: linear-gradient(135deg, rgba(0,45,80,0.9), rgba(0,80,120,0.8)), url('https://images.unsplash.com/photo-1552664730-d307ca884978?w=1950&q=80')">
+                    <div class="slide-content">
+                        <h2>Entrepreneurship Ecosystem</h2>
+                        <p>Connect with industry leaders, shape the future of tech management.</p><a href="#"
+                            class="cta-btn">Explore Events <i class="fas fa-calendar-alt"></i></a>
+                    </div>
+                </div>
+            </div><button class="slider-btn prev" id="prevSlide"><i class="fas fa-chevron-left"></i></button><button
+                class="slider-btn next" id="nextSlide"><i class="fas fa-chevron-right"></i></button>
+        </section>
+        <section class="section about-preview">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-text"><span class="section-tag">Who We Are</span>
+                        <h2>IEEE Technology & Engineering Management Society</h2>
+                        <p>IEEE TEMS Bangalore Section is a vibrant hub for professionals, researchers, and students
+                            passionate about technology management, innovation, and entrepreneurship.</p><a href="#"
+                            data-page="about" class="btn-outline page-link">Read More <i
+                                class="fas fa-long-arrow-alt-right"></i></a>
+                    </div>
+                    <div class="counter-card">
+                        <div class="counter-number"><span id="memberCounter" data-target="1850">0</span>+</div>
+                        <div class="counter-label">Active Members</div>
+                        <div class="counter-number"><span id="branchCounter" data-target="24">0</span></div>
+                        <div class="counter-label">Student Branches</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section events-preview">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Upcoming Events</h2><a href="#" data-page="events" class="view-all page-link">View All <i
+                            class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="event-cards-grid" id="previewEvents"></div>
+            </div>
+        </section>
+        <section class="section featured-branches">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Featured Student Branches</h2><a href="#" data-page="branches"
+                        class="view-all page-link">Explore all <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="branch-cards-grid" id="featuredBranches"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="page-about" class="page-section">
+        <section class="page-header">
+            <div class="container">
+                <h1>About IEEE TEMS Bangalore</h1>
+                <p>Driving innovation, technology management, and engineering leadership</p>
+            </div>
+        </section>
+        <div class="about-subnav">
+            <div class="container"><select id="aboutDropdown" class="about-dropdown">
+                    <option value="chair">📢 Message from Chair</option>
+                    <option value="execom2026">👥 Execom 2026</option>
+                    <option value="past-execom">📜 Past Execom</option>
+                    <option value="agm">📄 AGM Reports</option>
+                </select></div>
+        </div>
+        <div class="about-content-wrapper">
+            <div class="container">
+                <section id="chair" class="about-section active-section">
+                    <div class="chair-message">
+                        <div class="chair-image-full"><img
+                                src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=1200&q=80"
+                                alt="Chairperson">
+                            <div class="chair-overlay">
+                                <h2>Message from the Chair</h2>
+                            </div>
+                        </div>
+                        <div class="message-text">
+                            <p>Dear Members and Colleagues,</p>
+                            <p>It is my privilege to serve as the Chair of IEEE TEMS Bangalore Section for 2026. Our
+                                vision is to build a robust ecosystem where technology managers, entrepreneurs, and
+                                engineers collaborate to solve real-world challenges.</p>
+                            <p>I encourage every member to actively participate in our events, contribute to our
+                                committees, and leverage the vast IEEE network.</p>
+                            <p class="signature">— Dr. Anjali Sharma<br>Chair, IEEE TEMS Bangalore Section</p>
+                        </div>
+                    </div>
+                </section>
+                <section id="execom2026" class="about-section">
+                    <h2 class="section-title">Executive Committee 2026</h2>
+                    <div class="execom-grid" id="execomGrid"></div>
+                </section>
+                <section id="past-execom" class="about-section">
+                    <h2 class="section-title">Past Executive Committees</h2>
+                    <div class="past-table-wrapper">
+                        <table class="past-execom-table">
+                            <thead>
+                                <tr>
+                                    <th>Year</th>
+                                    <th>Chair</th>
+                                    <th>Vice Chair</th>
+                                    <th>Secretary</th>
+                                    <th>Treasurer</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pastExecomBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+                <section id="agm" class="about-section">
+                    <h2 class="section-title">AGM Reports & Annual Documents</h2>
+                    <div class="agm-cards" id="agmCards"></div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- EVENTS PAGE -->
+    <div id="page-events" class="page-section">
+        <section class="page-header">
+            <div class="container">
+                <h1>Events & Workshops</h1>
+                <p>Empowering through knowledge, networking, and innovation</p>
+            </div>
+        </section>
+        <div class="events-filters">
+            <div class="container filter-bar">
+                <div class="filter-group"><button class="filter-btn active" data-filter="all">All Events</button><button
+                        class="filter-btn" data-filter="upcoming">Upcoming</button><button class="filter-btn"
+                        data-filter="past">Past</button></div>
+                <div class="filter-group"><select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <option value="Conference">Conference</option>
+                        <option value="Workshop">Workshop</option>
+                        <option value="Webinar">Webinar</option>
+                    </select></div>
+            </div>
+        </div>
+        <section class="section events-section">
+            <div class="container">
+                <div class="event-cards-grid" id="allEventsGrid"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- BRANCHES PAGE -->
+    <div id="page-branches" class="page-section">
+        <section class="page-header">
+            <div class="container">
+                <h1>Student Branches Network</h1>
+                <p>Empowering the next generation of technology leaders</p>
+            </div>
+        </section>
+        <div class="stats-banner">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" id="totalBranches">0</div>
+                        <div class="stat-label">Active Branches</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="totalStudentMembers">0</div>
+                        <div class="stat-label">Student Members</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <section class="section branches-section">
+            <div class="container">
+                <div class="branch-controls">
+                    <div class="branch-search"><input type="text" id="branchSearchInput"
+                            placeholder="Search by college name..."><i class="fas fa-search"></i></div>
+                    <div class="branch-filter"><select id="cityFilter">
+                            <option value="all">All Cities</option>
+                            <option value="Bangalore">Bangalore</option>
+                            <option value="Mysore">Mysore</option>
+                            <option value="Manipal">Manipal</option>
+                        </select></div>
+                </div>
+                <div class="branch-cards-grid" id="allBranchesGrid"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- RESOURCES PAGE -->
+    <div id="page-resources" class="page-section">
+        <section class="page-header">
+            <div class="container">
+                <h1>Resources Library</h1>
+                <p>Access technical papers, webinars, blogs, and learning materials</p>
+            </div>
+        </section>
+        <div class="resources-filters">
+            <div class="container">
+                <div class="resource-search-bar"><input type="text" id="resourceSearchInput"
+                        placeholder="Search resources..."><button id="resourceSearchBtn"><i class="fas fa-search"></i>
+                        Search</button></div>
+                <div class="resource-filter-tabs"><button class="resource-filter-btn active"
+                        data-type="all">All</button><button class="resource-filter-btn" data-type="pdf">📄
+                        PDFs</button><button class="resource-filter-btn" data-type="video">🎥 Videos</button><button
+                        class="resource-filter-btn" data-type="blog">📝 Blogs</button></div>
+            </div>
+        </div>
+        <section class="section resources-section">
+            <div class="container">
+                <div class="resources-grid" id="allResourcesGrid"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- LINKS PAGE -->
+    <div id="page-links" class="page-section">
+        <section class="page-header">
+            <div class="container">
+                <h1>Important Links</h1>
+                <p>Quick access to essential IEEE platforms and resources</p>
+            </div>
+        </section>
+        <section class="section links-section">
+            <div class="container">
+                <div class="links-category">
+                    <div class="category-header"><i class="fas fa-globe"></i>
+                        <h2>IEEE Global Platforms</h2>
+                    </div>
+                    <div class="links-grid" id="ieeeGlobalLinks"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="page-contact" class="page-section">
+        <section class="page-header">
+            <div class="container">
+                <h1>Get in Touch</h1>
+                <p>We'd love to hear from you</p>
+            </div>
+        </section>
+        <section class="contact-section">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h2>Connect With Us</h2>
+                        <div class="info-item">
+                            <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                            <div class="info-text">
+                                <h4>Email</h4>
+                                <p><a href="mailto:ieeetemsreva@gmail.com">ieeetemsreva@gmail.com</a></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-form-wrapper">
+                        <h2>Send a Message</h2>
+                        <form id="contactForm">
+                            <div class="form-group"><input type="text" id="contactName" placeholder="Your Name"
+                                    required></div>
+                            <div class="form-group"><input type="email" id="contactEmail" placeholder="Your Email"
+                                    required></div>
+                            <div class="form-group"><input type="text" id="contactSubject" placeholder="Subject"></div>
+                            <div class="form-group"><textarea id="contactMessage" rows="5" placeholder="Your Message"
+                                    required></textarea></div><button type="submit" class="btn-primary">Send
+                                Message</button>
+                            <div id="contactFormStatus"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="map-section">
+            <div class="container">
+                <h2>Our Location</h2>
+                <div class="map-container"><iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.402475985401!2d77.59463247498265!3d12.971521987326552!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670c9b44e6d%3A0xf8dfc3e8517e4fe0!2sMG%20Rd%2C%20Bengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                        width="100%" height="300" style="border:0;" allowfullscreen loading="lazy"></iframe></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo">IEEE TEMS Bangalore</div>
+                <p>Advancing technology management and entrepreneurial leadership.</p>
+                <div class="social-links"><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i
+                            class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a></div>
+            </div>
+            <div class="footer-col">
+                <h4>IEEE Links</h4>
+                <ul>
+                    <li><a href="https://www.ieee.org" target="_blank">IEEE.org</a></li>
+                    <li><a href="https://ieeexplore.ieee.org" target="_blank">IEEE Xplore</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> ieeetemsreva@gmail.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 IEEE TEMS Bangalore Section</p>
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+    <div id="eventModal" class="modal">
+        <div class="modal-content"><span class="close-modal">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+    <div id="branchModal" class="modal">
+        <div class="modal-content"><span class="close-modal">&times;</span>
+            <div id="branchModalBody"></div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
